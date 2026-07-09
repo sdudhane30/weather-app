@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<style>
+  body { margin: 0; background: #000; font-family: 'Segoe UI', sans-serif; }
+  .screenshot {
+    width: 1100px;
+    background: #0a0e1a;
+    padding: 0 0 30px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .orbs { position: absolute; inset: 0; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; }
+  .o1 { width:500px;height:500px;background:#0048c8;top:-150px;left:-100px; }
+  .o2 { width:400px;height:400px;background:#00aaff;bottom:-100px;right:-80px; }
+  .o3 { width:300px;height:300px;background:#6600ff;top:40%;left:45%; }
+  header {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 48px;border-bottom:1px solid rgba(255,255,255,0.08);
+    position:relative;z-index:2;
+  }
+  .logo { font-size:2rem;font-weight:900;letter-spacing:.1em;color:#f0f4ff;font-family:Georgia,serif; }
+  .logo span{color:#00d4ff;}
+  .hdr-right{display:flex;align-items:center;gap:20px;}
+  .toggle{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:4px;display:flex;gap:4px;}
+  .tbtn{padding:5px 14px;border-radius:50px;font-size:.85rem;color:rgba(240,244,255,.55);}
+  .tbtn.on{background:#00d4ff;color:#0a0e1a;font-weight:700;}
+  .dt{font-size:.8rem;color:rgba(240,244,255,.35);line-height:1.5;text-align:right;}
+  .srch{padding:28px 48px 0;position:relative;z-index:2;}
+  .sb{display:flex;gap:12px;max-width:700px;margin:0 auto;}
+  .si{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:14px 24px;color:rgba(240,244,255,.4);font-size:1rem;}
+  .sbtn{background:#00d4ff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;color:#0a0e1a;flex-shrink:0;}
+  .lbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(0,212,255,.3);border-radius:50px;padding:0 20px;color:#00d4ff;font-size:.9rem;display:flex;align-items:center;gap:8px;height:52px;}
+  .main{max-width:1100px;margin:0 auto;padding:36px 48px 0;position:relative;z-index:2;}
+  .hero{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:44px 52px;margin-bottom:22px;gap:32px;}
+  .cname{font-size:3.2rem;font-weight:900;color:#f0f4ff;font-family:Georgia,serif;letter-spacing:.04em;}
+  .country{font-size:.95rem;color:#00d4ff;font-weight:500;margin:6px 0 10px;letter-spacing:.15em;text-transform:uppercase;}
+  .desc{font-size:1.05rem;color:rgba(240,244,255,.5);margin-bottom:18px;}
+  .temp{font-size:6.5rem;font-weight:900;color:#f0f4ff;line-height:1;font-family:Georgia,serif;}
+  .feels{font-size:.88rem;color:rgba(240,244,255,.35);margin-top:6px;}
+  .feels span{color:rgba(240,244,255,.55);}
+  .iw{width:150px;height:150px;background:radial-gradient(circle,rgba(0,212,255,.15),transparent 70%);border-radius:50%;display:grid;place-items:center;font-size:7rem;}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:20px;}
+  .sc{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 14px;text-align:center;}
+  .si2{font-size:1.3rem;margin-bottom:6px;}
+  .sv{font-size:1rem;font-weight:700;color:#f0f4ff;margin-bottom:3px;}
+  .sl{font-size:.68rem;color:rgba(240,244,255,.3);text-transform:uppercase;letter-spacing:.1em;}
+  .fh{font-size:1.3rem;font-weight:900;letter-spacing:.15em;color:rgba(240,244,255,.5);margin-bottom:14px;font-family:Georgia,serif;}
+  .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;}
+  .fc{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 14px;text-align:center;}
+  .fd{font-size:.72rem;color:#00d4ff;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+  .fi{font-size:2.5rem;margin-bottom:6px;}
+  .fdesc{font-size:.78rem;color:rgba(240,244,255,.45);margin-bottom:8px;}
+  .ftemps{display:flex;justify-content:center;gap:8px;}
+  .fm{font-size:.88rem;font-weight:700;color:#f0f4ff;}
+  .fn{font-size:.88rem;color:rgba(240,244,255,.35);}
+  .es{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px 36px;display:flex;align-items:center;justify-content:space-around;}
+  .ei{text-align:center;}
+  .el{font-size:.62rem;color:rgba(240,244,255,.3);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:4px;}
+  .ev{font-size:1.5rem;font-weight:900;color:#00d4ff;font-family:Georgia,serif;}
+  .dv{width:1px;height:36px;background:rgba(255,255,255,0.08);}
+  footer{text-align:center;padding:18px;font-size:.8rem;color:rgba(240,244,255,.25);border-top:1px solid rgba(255,255,255,.06);position:relative;z-index:2;}
+  footer a{color:#00d4ff;}
+</style>
+</head>
+<body>
+<div class="screenshot">
+  <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <header>
+    <div class="logo">WEATHER<span>APP</span></div>
+    <div class="hdr-right">
+      <div class="toggle"><div class="tbtn on">°C</div><div class="tbtn">°F</div></div>
+      <div class="dt">Sat, 30 May 2025<br>10:42 AM</div>
+    </div>
+  </header>
+  <div class="srch">
+    <div class="sb">
+      <div class="si">Search city…</div>
+      <div class="sbtn">🔍</div>
+      <div class="lbtn">📍 My Location</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="hero">
+      <div>
+        <div class="cname">Mumbai</div>
+        <div class="country">IN</div>
+        <div class="desc">broken clouds</div>
+        <div class="temp">31°C</div>
+        <div class="feels">Feels like <span>34°C</span></div>
+      </div>
+      <div class="iw">⛅</div>
+    </div>
+    <div class="stats">
+      <div class="sc"><div class="si2">💧</div><div class="sv">78%</div><div class="sl">Humidity</div></div>
+      <div class="sc"><div class="si2">💨</div><div class="sv">4.1 m/s</div><div class="sl">Wind Speed</div></div>
+      <div class="sc"><div class="si2">👁️</div><div class="sv">6.0 km</div><div class="sl">Visibility</div></div>
+      <div class="sc"><div class="si2">🌡️</div><div class="sv">1007 hPa</div><div class="sl">Pressure</div></div>
+      <div class="sc"><div class="si2">🌅</div><div class="sv">06:03 AM</div><div class="sl">Sunrise</div></div>
+      <div class="sc"><div class="si2">🌇</div><div class="sv">07:17 PM</div><div class="sl">Sunset</div></div>
+    </div>
+    <div class="fh">5-DAY FORECAST</div>
+    <div class="fg">
+      <div class="fc"><div class="fd">Sat, May 30</div><div class="fi">⛅</div><div class="fdesc">broken clouds</div><div class="ftemps"><span class="fm">32°C</span><span class="fn">27°C</span></div></div>
+      <div class="fc"><div class="fd">Sun, May 31</div><div class="fi">🌧️</div><div class="fdesc">moderate rain</div><div class="ftemps"><span class="fm">29°C</span><span class="fn">25°C</span></div></div>
+      <div class="fc"><div class="fd">Mon, Jun 1</div><div class="fi">⛈️</div><div class="fdesc">thunderstorm</div><div class="ftemps"><span class="fm">27°C</span><span class="fn">24°C</span></div></div>
+      <div class="fc"><div class="fd">Tue, Jun 2</div><div class="fi">🌦️</div><div class="fdesc">light rain</div><div class="ftemps"><span class="fm">28°C</span><span class="fn">25°C</span></div></div>
+      <div class="fc"><div class="fd">Wed, Jun 3</div><div class="fi">☀️</div><div class="fdesc">clear sky</div><div class="ftemps"><span class="fm">33°C</span><span class="fn">27°C</span></div></div>
+    </div>
+    <div class="es">
+      <div class="ei"><span class="el">MIN TEMP</span><span class="ev">27°C</span></div>
+      <div class="dv"></div>
+      <div class="ei"><span class="el">MAX TEMP</span><span class="ev">35°C</span></div>
+      <div class="dv"></div>
+      <div class="ei"><span class="el">CLOUD COVER</span><span class="ev">72%</span></div>
+      <div class="dv"></div>
+      <div class="ei"><span class="el">CONDITION</span><span class="ev">Clouds</span></div>
+    </div>
+  </div>
+  <footer>Powered by <a href="#">OpenWeatherMap</a> &nbsp;|&nbsp; Weather App © 2025</footer>
+</div>
+</body>
+</html>
